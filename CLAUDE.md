@@ -117,10 +117,14 @@ Both require the app (or its background service) to run elevated.
 - Timestamps are ISO 8601 strings in UTC
 
 ### Git
-- Branch naming: `feat/short-description`, `fix/short-description`, `chore/short-description`
+- **Remote**: https://github.com/tobias-jermain/focusblocker
+- **Never commit directly to `main`** — all work goes on a branch
+- Branch naming: `feature/<item>`, `fix/<item>`, `chore/<item>`, `refactor/<item>`, `docs/<item>`
+  - Sub-item scope: `feature/<item>/<sub-item>` (e.g. `feature/rules/subdomain-support`)
 - Commit format: Conventional Commits — `feat: add hosts writer`, `fix: session timer off by one`
 - PRs are small and focused — one concern per PR
-- No merge commits — rebase only
+- No merge commits — rebase only (`git rebase origin/main`, use `--force-with-lease` on push)
+- See [`operation.md`](./operation.md) for the full day-to-day workflow
 
 ---
 
@@ -205,7 +209,8 @@ Refer to Figma designs (link TBD) for exact spacing, colours, and component spec
 
 ## Contacts / ownership
 
-| Role | Person |
-|------|--------|
+| Role | Person / Link |
+|------|--------------|
 | Creator / lead | T (Bluebell Robotics) |
+| GitHub repo | https://github.com/tobias-jermain/focusblocker |
 | Open source licence | MIT |
