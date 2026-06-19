@@ -189,6 +189,10 @@ Only these features are in scope for the first shipped version:
 
 Everything else goes in v0.2. Do not implement v0.2 features in v0.1.
 
+### Packaging
+
+Releases are packaged as a Windows installer via **Inno Setup**, built automatically by a **GitHub Actions** workflow triggered on tag push. The workflow runs on `windows-latest`, compiles the Tauri app, runs `iscc` against `installer/focus.iss`, and uploads the resulting `FocusSetup-<version>.exe` as a GitHub Release asset. See [`operation.md`](./operation.md#packaging-and-releases) for the full details.
+
 ---
 
 ## Design system

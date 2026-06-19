@@ -118,6 +118,50 @@ Follow [semver](https://semver.org/): `MAJOR.MINOR.PATCH`.
 - `MINOR` — new backward-compatible features
 - `MAJOR` — breaking changes or major milestones
 
+Pushing a tag triggers the release GitHub Action (see below), which builds and packages the installer automatically.
+
+---
+
+## Packaging and releases
+
+Releases are built and distributed via **GitHub Actions** using **Inno Setup** to produce a standard Windows installer (`.exe`).
+
+### How it works
+
+1. A tag push (`v*.*.*`) triggers the release workflow at `.github/workflows/release.yml`.
+2. The workflow:
+   - Checks out the repo on a `windows-latest` runner (required for Inno Setup and Windows-specific Tauri builds)
+   - Installs Rust (stable), Node, and pnpm
+   - Runs `pnpm tauri build` to compile the Rust backend and bundle the frontend
+   - Runs Inno Setup (`iscc`) against `installer/focus.iss` to produce `FocusSetup-<version>.exe`
+   - Uploads the installer as a GitHub Release asset
+3. The finished installer is attached to the GitHub Release and available for direct download.
+
+### Inno Setup script
+
+The Inno Setup script lives at `installer/focus.iss`. Key things it handles:
+
+- Copies the compiled Tauri binary and any side files to the install directory
+- Creates Start Menu and optional Desktop shortcuts
+- Registers an uninstaller
+- Requests elevation (`PrivilegesRequired=admin`) — required for hosts file and firewall access
+
+### Signing (future)
+
+Code-signing is not configured for v0.1. Windows will show a SmartScreen warning on first run. A self-signed or purchased certificate can be wired into the workflow later via a repository secret.
+
+### Running the installer build locally
+
+```sh
+# Build the Tauri app first
+pnpm tauri build
+
+# Then compile the installer (requires Inno Setup installed)
+iscc installer\focus.iss
+```
+
+The output installer appears in `installer\Output\`.
+
 ---
 
 ## Local dev setup
