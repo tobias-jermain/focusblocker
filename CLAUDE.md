@@ -156,17 +156,17 @@ Do not implement the named pipe service architecture without explicit instructio
 
 | Feature | Status |
 |---------|--------|
-| Project scaffold | Not started |
-| Hosts file writer | Not started |
-| Rules CRUD | Not started |
-| Session timer | Not started |
-| 5-min disable delay | Not started |
-| Firewall rule writer | Not started |
-| Scheduler | Not started |
-| Stats dashboard | Not started |
-| Config export/import | Not started |
-| Custom blocking page | Not started |
-| Dark/light mode | Not started |
+| Project scaffold | Done |
+| Hosts file writer | Done |
+| Rules CRUD | Done |
+| Session timer | Done |
+| 5-min disable delay | Done |
+| Firewall rule writer | Not started (v0.2) |
+| Scheduler | Not started (v0.2) |
+| Stats dashboard | Partial — logging + queries + cards wired; block events not yet captured (needs port-80 interception) |
+| Config export/import | Not started (v0.2) |
+| Custom blocking page | Done (default page; in-app editor is v0.2) |
+| Dark/light mode | Done |
 
 Update this table as features are completed.
 

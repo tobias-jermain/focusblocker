@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Tailwind v4 theme configuration via CSS. Focus design system:
+   one accent (cool blue-purple), Inter for UI, JetBrains Mono for
+   domain/path inputs. No gradients, subtle borders only. */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+}
+
+/* Dark mode is class-based; we toggle `.dark` on <html> from the theme store. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light surfaces */
+  --surface: #ffffff;
+  --surface-muted: #f7f7f8;
+  --border: #e5e7eb;
+  --text: #18181b;
+  --text-muted: #71717a;
+}
+
+.dark {
+  /* Deep gray surfaces */
+  --surface: #18181b;
+  --surface-muted: #232327;
+  --border: #2e2e33;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
